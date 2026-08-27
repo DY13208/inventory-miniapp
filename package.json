@@ -1,0 +1,33 @@
+{
+  "name": "inventory-miniapp",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:weapp": "taro build --type weapp --watch",
+    "build:weapp": "taro build --type weapp"
+  },
+  "dependencies": {
+    "@tarojs/components": "latest",
+    "@tarojs/helper": "latest",
+    "@tarojs/plugin-framework-react": "latest",
+    "@tarojs/plugin-platform-weapp": "latest",
+    "@tarojs/react": "latest",
+    "@tarojs/runtime": "latest",
+    "@tarojs/shared": "latest",
+    "@tarojs/taro": "latest",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-refresh": "^0.14.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.0",
+    "@babel/preset-react": "^7.28.0",
+    "@tarojs/cli": "latest",
+    "@tarojs/webpack5-runner": "latest",
+    "@types/react": "latest",
+    "babel-preset-taro": "latest",
+    "tailwindcss": "latest",
+    "typescript": "latest",
+    "weapp-tailwindcss": "latest"
+  }
+}

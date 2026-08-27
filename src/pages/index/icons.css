@@ -1,0 +1,71 @@
+.search-symbol {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border: 7px solid #2563eb;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.search-symbol::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 7px;
+  right: -19px;
+  bottom: -10px;
+  border-radius: 8px;
+  background: #2563eb;
+  transform: rotate(45deg);
+}
+.home-icon {
+  position: relative;
+  width: 32px;
+  height: 28px;
+  margin-bottom: 7px;
+  border: 4px solid currentColor;
+  border-top: 0;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+.home-icon::before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 0;
+  top: -13px;
+  border-left: 4px solid currentColor;
+  border-top: 4px solid currentColor;
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+.user-icon {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 6px;
+  border: 4px solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.user-icon::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  left: 8px;
+  top: 3px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+}
+.user-icon::after {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 8px;
+  left: 4px;
+  bottom: 3px;
+  border: 3px solid currentColor;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}

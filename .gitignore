@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+
+# Distribution
+dist/
+
+# WeChat Mini Program
+.project_quxian/
+temp/
+cloudfunctions/**
+project.private.config.json
+
+# IDE
+.vscode/
+*.tsbuildinfo
+*.tbd
+
+# Environment variables
+.env*
