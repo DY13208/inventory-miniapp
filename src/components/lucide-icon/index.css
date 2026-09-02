@@ -1,0 +1,143 @@
+.lucide {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.lucide-sm {
+  width: 36px;
+  height: 36px;
+}
+
+.lucide-md {
+  width: 44px;
+  height: 44px;
+}
+
+.lucide-lg {
+  width: 48px;
+  height: 48px;
+}
+
+.lucide-xl {
+  width: 80px;
+  height: 80px;
+}
+
+.lucide-tab {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 6px;
+}
+
+.lucide-search {
+  -webkit-mask-image: url('../../assets/lucide/search.svg');
+  mask-image: url('../../assets/lucide/search.svg');
+}
+
+.lucide-square-plus {
+  -webkit-mask-image: url('../../assets/lucide/square-plus.svg');
+  mask-image: url('../../assets/lucide/square-plus.svg');
+}
+
+.lucide-clipboard-list {
+  -webkit-mask-image: url('../../assets/lucide/clipboard-list.svg');
+  mask-image: url('../../assets/lucide/clipboard-list.svg');
+}
+
+.lucide-house {
+  -webkit-mask-image: url('../../assets/lucide/house.svg');
+  mask-image: url('../../assets/lucide/house.svg');
+}
+
+.lucide-user-round {
+  -webkit-mask-image: url('../../assets/lucide/user-round.svg');
+  mask-image: url('../../assets/lucide/user-round.svg');
+}
+
+.lucide-package-search {
+  -webkit-mask-image: url('../../assets/lucide/package-search.svg');
+  mask-image: url('../../assets/lucide/package-search.svg');
+}
+
+.lucide-square-pen {
+  -webkit-mask-image: url('../../assets/lucide/square-pen.svg');
+  mask-image: url('../../assets/lucide/square-pen.svg');
+}
+
+.lucide-layout-grid {
+  -webkit-mask-image: url('../../assets/lucide/layout-grid.svg');
+  mask-image: url('../../assets/lucide/layout-grid.svg');
+}
+
+.lucide-info {
+  -webkit-mask-image: url('../../assets/lucide/info.svg');
+  mask-image: url('../../assets/lucide/info.svg');
+}
+
+.lucide-log-out {
+  -webkit-mask-image: url('../../assets/lucide/log-out.svg');
+  mask-image: url('../../assets/lucide/log-out.svg');
+}
+
+.lucide-shield-check {
+  -webkit-mask-image: url('../../assets/lucide/shield-check.svg');
+  mask-image: url('../../assets/lucide/shield-check.svg');
+}
+
+.lucide-shield {
+  -webkit-mask-image: url('../../assets/lucide/shield.svg');
+  mask-image: url('../../assets/lucide/shield.svg');
+}
+
+.lucide-shield-user {
+  -webkit-mask-image: url('../../assets/lucide/shield-user.svg');
+  mask-image: url('../../assets/lucide/shield-user.svg');
+}
+
+.lucide-chevron-right {
+  -webkit-mask-image: url('../../assets/lucide/chevron-right.svg');
+  mask-image: url('../../assets/lucide/chevron-right.svg');
+}
+
+.lucide-chevron-left {
+  -webkit-mask-image: url('../../assets/lucide/chevron-left.svg');
+  mask-image: url('../../assets/lucide/chevron-left.svg');
+}
+
+.lucide-file-check {
+  -webkit-mask-image: url('../../assets/lucide/file-check.svg');
+  mask-image: url('../../assets/lucide/file-check.svg');
+}
+
+.lucide-download {
+  -webkit-mask-image: url('../../assets/lucide/download.svg');
+  mask-image: url('../../assets/lucide/download.svg');
+}
+
+.lucide-upload {
+  -webkit-mask-image: url('../../assets/lucide/upload.svg');
+  mask-image: url('../../assets/lucide/upload.svg');
+}
+
+.lucide-circle-plus {
+  -webkit-mask-image: url('../../assets/lucide/circle-plus.svg');
+  mask-image: url('../../assets/lucide/circle-plus.svg');
+}
+
+.lucide-arrow-up {
+  -webkit-mask-image: url('../../assets/lucide/arrow-up.svg');
+  mask-image: url('../../assets/lucide/arrow-up.svg');
+}
+
+.lucide-arrow-down {
+  -webkit-mask-image: url('../../assets/lucide/arrow-down.svg');
+  mask-image: url('../../assets/lucide/arrow-down.svg');
+}

@@ -1,0 +1,45 @@
+.page-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  background: #f6f8fb;
+}
+
+.page-nav-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+.page-nav-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e8edf4;
+  border-radius: 50%;
+  background: #fff;
+  color: #344054;
+  box-shadow: 0 4px 12px rgba(24, 34, 48, 0.05);
+}
+
+.page-nav-back .lucide {
+  width: 32px;
+  height: 32px;
+}
+
+.page-nav-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  color: #182230;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  pointer-events: none;
+}

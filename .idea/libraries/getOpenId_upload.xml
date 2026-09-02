@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="getOpenId-upload">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/cloudfunctions/getOpenId-upload.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

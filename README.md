@@ -5,7 +5,7 @@
 ## 功能
 - 普通用户：首页输入货号，查看产品名称、货号、颜色、尺码、数量、售价。
 - 无库存：显示“暂无现货库存”，并提供“联系我定制”。
-- 超级管理员：登录后才显示库存管理入口。
+- 超级管理员：可在“账号与权限”页面授权或移除其他超级管理员。
 - 管理后台：搜索、手动新增、编辑、删除库存。
 - Excel/CSV：支持更新导入和覆盖导入。
 - 安全：所有写操作都在云函数内再次验证 openid 是否属于 `super_admin`。
@@ -24,6 +24,7 @@ npm run dev:weapp
 创建：
 - `inventory`
 - `admins`
+- `users`
 
 `admins` 示例：
 ```json
@@ -33,7 +34,7 @@ npm run dev:weapp
   "enabled": true
 }
 ```
-第一次运行后可在 `login` 云函数返回值里看到当前 OPENID，然后手工写入 admins 集合。
+仅首次初始化需要在云端写入一个初始管理员。此后新用户打开“我的”页面会自动登记，超级管理员可直接在页面中授权；页面和管理接口均不会返回 OpenID。
 
 建议把两个集合权限设置为：客户端不可直接写；业务统一通过云函数访问。
 
@@ -49,7 +50,10 @@ npm run dev:weapp
 - createInventory
 - updateInventory
 - deleteInventory
+- reorderInventory
 - importInventory
+- listUsers
+- updateUserRole
 
 ## 5. Excel 导入格式
 第一行必须包含以下中文字段或对应英文名：

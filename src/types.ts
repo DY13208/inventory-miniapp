@@ -7,5 +7,6 @@ export interface InventoryItem {
   quantity: number
   price: number
   sizeOrder?: number
+  displayOrder?: number
   updatedAt?: string | Date
 }

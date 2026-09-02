@@ -1,0 +1,110 @@
+.wx-auth-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, .45);
+}
+
+.wx-auth-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 36px 40px 48px;
+  border-radius: 24px 24px 0 0;
+  background: #f7f7f7;
+}
+
+.wx-auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.wx-auth-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: #07c160;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 64px;
+  text-align: center;
+}
+
+.wx-auth-app {
+  font-size: 28px;
+  font-weight: 600;
+  color: #111;
+}
+
+.wx-auth-title,
+.wx-auth-sub {
+  display: block;
+}
+
+.wx-auth-title {
+  margin-top: 36px;
+  font-size: 40px;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.35;
+}
+
+.wx-auth-sub {
+  margin-top: 12px;
+  font-size: 26px;
+  color: #888;
+}
+
+.wx-auth-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 36px;
+  padding: 28px 28px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.wx-auth-option.busy {
+  opacity: .65;
+}
+
+.wx-auth-option-name,
+.wx-auth-option-tip {
+  display: block;
+}
+
+.wx-auth-option-name {
+  font-size: 30px;
+  font-weight: 600;
+  color: #111;
+}
+
+.wx-auth-option-tip {
+  margin-top: 6px;
+  font-size: 22px;
+  color: #8a8a8a;
+}
+
+.wx-auth-option-go {
+  font-size: 26px;
+  color: #07c160;
+  font-weight: 600;
+}
+
+.wx-auth-deny {
+  margin-top: 28px;
+  height: 96px;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+  line-height: 96px;
+  font-size: 32px;
+  color: #111;
+}

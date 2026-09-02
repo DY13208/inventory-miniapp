@@ -1,8 +1,11 @@
-import { useState } from 'react'
-import { View, Text, Button } from '@tarojs/components'
-import Taro from '@tarojs/taro'
+import { useEffect, useRef, useState } from 'react'
+import { View, Text } from '@tarojs/components'
+import Taro, { useDidShow, useRouter } from '@tarojs/taro'
 import type { InventoryItem } from '../../types'
+import InventoryResult from '../../components/inventory-result'
+import { LucideIcon } from '../../components/lucide-icon'
 import { sortBySize } from '../../data/sizeTemplates'
+import { api, CATALOG_CHANGED } from '../../services/cloud'
 import './index.css'
 
 type Result = {
@@ -13,60 +16,112 @@ type Result = {
   productName?: string
   total?: number
   items?: InventoryItem[]
+  message?: string
 }
 
-function formatValue(value?: number) {
-  return `¥${Number(value || 0).toFixed(2)}`
+function readStored(): Result {
+  return Taro.getStorageSync('tagSearchResult') || Taro.getStorageSync('inventorySearchResult') || { empty: true, query: '' }
 }
 
 export default function ResultPage() {
-  const [result] = useState<Result>(() => Taro.getStorageSync('tagSearchResult') || Taro.getStorageSync('inventorySearchResult') || { empty: true, query: '' })
-  const items = sortBySize(result.items || [])
+  const router = useRouter()
+  const [result, setResult] = useState<Result | null>(null)
+  const [loading, setLoading] = useState(true)
+  const lastQuery = useRef('')
 
-  if (result.empty) {
+  const refresh = async (query: string) => {
+    const value = query.trim()
+    if (!value) {
+      setResult({ empty: true, query: '' })
+      setLoading(false)
+      return
+    }
+    lastQuery.current = value
+    try {
+      const data = await api.searchCatalog(value)
+      const next = { empty: false, query: value, ...data }
+      Taro.setStorageSync('tagSearchResult', next)
+      setResult(next)
+    } catch (error: any) {
+      const next = { empty: true, query: value, message: error?.message || '未找到该货号' }
+      Taro.setStorageSync('tagSearchResult', next)
+      setResult(next)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useDidShow(() => {
+    const fromRoute = decodeURIComponent(String(router.params.sku || '')).trim()
+    const query = fromRoute || readStored().query || ''
+    const cached = readStored()
+    if (cached.query === query && (cached.items?.length || cached.empty)) {
+      setResult(cached)
+      setLoading(false)
+    } else {
+      setLoading(true)
+    }
+    if (query) void refresh(query)
+    else {
+      setResult({ empty: true, query: '' })
+      setLoading(false)
+    }
+  })
+
+  useEffect(() => {
+    const onChange = () => {
+      if (lastQuery.current) void refresh(lastQuery.current)
+    }
+    Taro.eventCenter.on(CATALOG_CHANGED, onChange)
+    return () => {
+      Taro.eventCenter.off(CATALOG_CHANGED, onChange)
+    }
+  }, [])
+
+  const goBack = () => Taro.navigateBack()
+
+  if (loading && !result) {
     return (
       <View className="result-page empty-page">
-        <View className="empty-icon">□</View>
-        <Text className="empty-title">未找到该货号</Text>
-        <Text className="empty-copy">货号 {result.query || '-'} 没有对应记录，请核对国行吊牌上的款号后再试。</Text>
-        <Button onClick={() => Taro.navigateBack()} className="back-button">←　返回查询</Button>
+        <View className="empty-icon"><View className="search-wait" /></View>
+        <Text className="empty-title">正在查询</Text>
+        <Text className="empty-copy">正在按货号匹配库存记录。</Text>
+      </View>
+    )
+  }
+
+  const current = result || { empty: true, query: '' }
+  const items = sortBySize(current.items || [])
+
+  if (current.empty) {
+    return (
+      <View className="result-page empty-page">
+        <View className="empty-icon">
+          <LucideIcon name="package-search" size="xl" />
+        </View>
+        <Text className="empty-title">{current.message && current.message !== '未找到该货号' ? '库存服务暂不可用' : '未找到该货号'}</Text>
+        <Text className="empty-copy">{current.message && current.message !== '未找到该货号' ? `${current.message}，请稍后重试。` : `货号 ${current.query || '-'} 没有对应记录，请核对后再试。`}</Text>
+        <View className="back-btn" hoverClass="none" onClick={goBack}>
+          <View className="back-icon" />
+          <Text>返回查询</Text>
+        </View>
       </View>
     )
   }
 
   return (
     <View className="result-page">
-      <View className="product-card">
-        <View className="product-head">
-          <View className="product-copy">
-            <Text className="product-name">{result.productName}</Text>
-            <Text className="sku">款号 / 货号：{result.sku}</Text>
-          </View>
-          <Text className="stock-badge">● 已收录</Text>
-        </View>
+      <InventoryResult
+        sku={current.sku || current.query}
+        productName={current.productName || ''}
+        items={items}
+        total={current.total || items.reduce((sum, item) => sum + Number(item.quantity || 0), 0)}
+      />
+      <Text className="notice">ⓘ　{current.demo ? '当前为本地测试数据' : '数据以实际记录为准'}</Text>
+      <View className="back-btn inline" hoverClass="none" onClick={goBack}>
+        <View className="back-icon" />
+        <Text>返回查询</Text>
       </View>
-      <View className="detail-card">
-        <Text className="detail-title">明细</Text>
-        <View className="table-row table-head">
-          <Text>颜色</Text>
-          <Text>尺码</Text>
-          <Text>数量</Text>
-          <Text>价值</Text>
-        </View>
-        {items.map((item, index) => (
-          <View className="table-row" key={item._id || `${item.color}-${item.size}-${index}`}>
-            <Text className="cell-color">{item.color || '-'}</Text>
-            <Text className="cell-size">{item.size || '-'}</Text>
-            <Text className="qty">{item.quantity}</Text>
-            <Text className="cell-value">{formatValue(item.price)}</Text>
-          </View>
-        ))}
-        <View className="total">
-          <Text>总计</Text>
-          <Text>{result.total}</Text>
-        </View>
-      </View>
-      <Text className="notice">ⓘ　{result.demo ? '当前为本地测试数据' : '数据以实际记录为准'}</Text>
     </View>
   )
 }

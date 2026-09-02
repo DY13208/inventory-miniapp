@@ -1,0 +1,14 @@
+---
+description: After any source change, compile Taro into dist for WeChat DevTools
+alwaysApply: true
+---
+
+# Always update dist
+
+微信开发者工具读取的是 `dist/`，不是 `src/`。改完 `src`、`config`、页面或云函数客户端调用后，必须重新编译，不要等用户再提醒。
+
+- 改完代码后立刻运行 `npm run build:weapp`（不要用会开启 prebundle 的 `dev:weapp` 作为给开发者工具的产物，prebundle 容易在模拟器里白屏）。
+- 确认 `dist/app.js` 开头没有 `require("./prebundle/`。
+- 本会话不要同时开 `dev:weapp` watch，以免把稳定产物覆盖成预打包开发包。
+- 未编译成功（Webpack error）时先修好再结束，不要留下过期 dist。
+- 编译完成后简要告诉用户：开发者工具里点一次「编译」即可看到最新页面。

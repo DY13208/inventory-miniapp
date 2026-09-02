@@ -1,1 +1,5 @@
-export default definePageConfig({ navigationBarTitleText: '个人鸟卡查询工具' })
+export default definePageConfig({
+  navigationBarTitleText: '个人库存管理',
+  navigationBarBackgroundColor: '#f6f8fb',
+  navigationBarTextStyle: 'black'
+})

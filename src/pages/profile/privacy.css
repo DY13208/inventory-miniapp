@@ -1,0 +1,13 @@
+.profile-page{padding:40px 32px 136px;background:#f5f7fa}
+.profile-card{border:1px solid #edf0f4;border-radius:18px;padding:38px 34px;box-shadow:0 8px 24px rgba(24,39,75,.06)}
+.simple-login-card{margin-top:18vh;padding-top:52px;padding-bottom:44px}
+.profile-head{gap:18px}
+.avatar{width:112px;height:112px;font-size:48px}
+.wechat-avatar{width:92px;height:92px;border-radius:22px;background:#07c160;color:#fff;font-size:38px;font-weight:700;box-shadow:0 8px 20px rgba(7,193,96,.18)}
+.login-title{display:block;margin-top:5px;font-size:33px;font-weight:700;color:#172033}
+.login-tip{padding:0;font-size:22px;color:#7a8798}
+.wechat-button{width:100%;height:82px;line-height:82px;margin-top:14px;border-radius:10px;background:#07c160;color:#fff;font-size:27px;font-weight:600;text-align:center}
+.wechat-button::after{border:0}
+.login-policy{display:block;margin-top:2px;font-size:18px;color:#a0a9b5}
+.account-code{display:block;margin-top:10px;color:#64748b;font-size:21px;letter-spacing:.04em}
+.logout-item,.logout-item .menu-icon{color:#dc2626}

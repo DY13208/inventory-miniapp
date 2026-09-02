@@ -4,11 +4,35 @@ pnpm-lock.yaml
 
 # Distribution
 dist/
+dist-stale-*/
+swc-stale-*/
 
 # WeChat Mini Program
 .project_quxian/
 temp/
 cloudfunctions/**
+!cloudfunctions/login/
+!cloudfunctions/login/**
+!cloudfunctions/checkAdmin/
+!cloudfunctions/checkAdmin/**
+!cloudfunctions/listUsers/
+!cloudfunctions/listUsers/**
+!cloudfunctions/updateUserRole/
+!cloudfunctions/updateUserRole/**
+!cloudfunctions/searchInventory/
+!cloudfunctions/searchInventory/**
+!cloudfunctions/getInventoryList/
+!cloudfunctions/getInventoryList/**
+!cloudfunctions/createInventory/
+!cloudfunctions/createInventory/**
+!cloudfunctions/updateInventory/
+!cloudfunctions/updateInventory/**
+!cloudfunctions/deleteInventory/
+!cloudfunctions/deleteInventory/**
+!cloudfunctions/reorderInventory/
+!cloudfunctions/reorderInventory/**
+!cloudfunctions/importInventory/
+!cloudfunctions/importInventory/**
 project.private.config.json
 
 # IDE

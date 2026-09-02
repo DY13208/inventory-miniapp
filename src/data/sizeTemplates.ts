@@ -90,14 +90,51 @@ export function sizeRank(size: string, sizeOrder?: number) {
   return 900
 }
 
-export function sortBySize<T extends { color?: string; size?: string; sizeOrder?: number }>(items: T[]) {
+export function sortBySize<T extends { sku?: string; color?: string; size?: string; sizeOrder?: number; displayOrder?: number }>(items: T[]) {
+  const colorOrder = new Map<string, number>()
+  for (const item of items) {
+    const key = `${String(item.sku || '').trim().toUpperCase()}\u0000${String(item.color || '').trim().toUpperCase()}`
+    const order = typeof item.displayOrder === 'number' ? item.displayOrder : Number.POSITIVE_INFINITY
+    colorOrder.set(key, Math.min(colorOrder.get(key) ?? Number.POSITIVE_INFINITY, order))
+  }
   return items.slice().sort((a, b) => {
+    const sku = String(a.sku || '').localeCompare(String(b.sku || ''), 'en', { sensitivity: 'base' })
+    if (sku) return sku
+    const aKey = `${String(a.sku || '').trim().toUpperCase()}\u0000${String(a.color || '').trim().toUpperCase()}`
+    const bKey = `${String(b.sku || '').trim().toUpperCase()}\u0000${String(b.color || '').trim().toUpperCase()}`
+    const aOrder = colorOrder.get(aKey) ?? Number.POSITIVE_INFINITY
+    const bOrder = colorOrder.get(bKey) ?? Number.POSITIVE_INFINITY
+    if (aOrder !== bOrder) return aOrder - bOrder
     const color = String(a.color || '').localeCompare(String(b.color || ''), 'en', { sensitivity: 'base' })
     if (color) return color
-    return sizeRank(String(a.size || ''), a.sizeOrder) - sizeRank(String(b.size || ''), b.sizeOrder)
+    const size = sizeRank(String(a.size || ''), a.sizeOrder) - sizeRank(String(b.size || ''), b.sizeOrder)
+    if (size) return size
+    return String(a.size || '').localeCompare(String(b.size || ''), 'en', { numeric: true, sensitivity: 'base' })
   })
+}
+
+export function withDisplayOrder<T extends { color?: string; size?: string; sizeOrder?: number; displayOrder?: number }>(items: T[]) {
+  return sortBySize(items).map((item, index) => ({ ...item, displayOrder: index }))
 }
 
 export function templateById(id: string) {
   return sizeTemplates.find(item => item.id === id) || sizeTemplates[0]
+}
+
+export function parseSizes(raw: string): string[] {
+  const seen = new Set<string>()
+  const sizes: string[] = []
+  for (const part of String(raw || '').split(/[,，、;；|/+\s]+/)) {
+    const size = part.trim()
+    if (!size) continue
+    const key = size.toUpperCase()
+    if (seen.has(key)) continue
+    seen.add(key)
+    sizes.push(size)
+  }
+  return sizes
+}
+
+export function sameSize(a: string, b: string) {
+  return String(a || '').trim().toUpperCase() === String(b || '').trim().toUpperCase()
 }
